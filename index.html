@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Valentine Surprise</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        font-family: 'Comic Neue', cursive;
+        background: linear-gradient(135deg, #ffe6f0, #fff0f5);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        color: #ff3366;
+        margin-bottom: 30px;
+        animation: bounce 1.6s infinite;
+    }
+
+    .buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+        position: relative;
+    }
+
+    button {
+        padding: 15px 35px;
+        font-size: 20px;
+        border: none;
+        border-radius: 14px;
+        cursor: pointer;
+        font-weight: bold;
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    #yes {
+        background-color: #4CAF50;
+        color: white;
+        position: relative;
+        transition: transform 1.2s ease, left 1.2s ease;
+    }
+
+    #no {
+        background-color: #FF4C4C;
+        color: white;
+        transition: left 0.8s ease, top 0.8s ease;
+    }
+
+    /* Overlay */
+    .overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+    }
+
+    .modal {
+        background: #fff;
+        padding: 30px;
+        border-radius: 25px;
+        max-width: 80%;
+        max-height: 80%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .modal h2 {
+        color: #ff3366;
+        margin: 0;
+    }
+
+    .modal img {
+        max-width: 100%;
+        max-height: 45vh;
+        border-radius: 20px;
+    }
+
+    .modal button {
+        background: #ff3366;
+        color: white;
+        padding: 12px 30px;
+        font-size: 18px;
+        border-radius: 12px;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-14px); }
+    }
+
+    /* Container للقلوب المتساقطة */
+.hearts {
+    position: fixed;
+    inset: 0;
+    pointer-events: none; /* عشان ما تمنعش الضغط على الأزرار */
+    overflow: hidden;
+    z-index: 0; /* تحت كل العناصر */
+}
+
+/* كل قلب */
+.hearts span {
+    position: absolute;
+    top: -50px; /* يبدأ فوق الشاشة */
+    font-size: 1.5rem;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    opacity: 0.8;
+}
+
+/* حركة القلوب تتساقط من فوق لتحت مع بعض الدوران */
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.5;
+    }
+}
+
+@media (max-width: 768px) {
+        h1 { font-size: 36px; }
+    }
+
+    @media (max-width: 480px) {
+        h1 { font-size: 28px; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Will you be my Valentine? 🌹</h1>
+
+    <div class="buttons">
+        <button id="yes">Yes💖</button>
+        <button id="no">No</button>
+    </div>
+</div>
+
+<!-- Overlay -->
+<div class="overlay" id="overlayNo">
+    <div class="modal">
+        <h2>I will kill you😠</h2>
+        <img id="modalImageNo" src="" alt="Valentine Image">
+        <button onclick="closeOverlay()">Sorry🥀</button>
+    </div>
+</div>
+
+<div class="overlay" id="overlayYes">
+    <div class="modal">
+        <h2>Yay! I knew you'd say yes😘</h2>
+        <img id="modalImageYes" src="" alt="Valentine Image">
+        <button onclick="closeOverlay()">I Love U😍</button>
+    </div>
+</div>
+
+<div class="overlay" id="overlayTimeOut">
+    <div class="modal">
+        <h2>Stop messing with me! 😾</h2>
+        <img id="modalImageTimeOut" src="" alt="Valentine Image">
+        <button onclick="closeOverlay()">Okay 💕</button>
+    </div>
+</div>
+
+<p style="
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-family: 'Comic Neue', cursive;
+    font-size: 20px;
+    color: #ff3366;
+    font-weight: bold;
+    text-shadow: 2px 2px #ffe6f0;
+">
+💝This is for you — Samy💝
+</p>
+
+
+
+<script>
+    const noBtn = document.getElementById("no");
+    const yesBtn = document.getElementById("yes");
+    const overlayNo = document.getElementById("overlayNo");
+    const overlayYes = document.getElementById("overlayYes");
+    const overlayTimeOut = document.getElementById("overlayTimeOut");
+    const modalImageNo = document.getElementById("modalImageNo");
+    const modalImageYes = document.getElementById("modalImageYes");
+    const modalImageTimeOut = document.getElementById("modalImageTimeOut");
+    
+
+    // Initial position of "No"
+    const yesRect = yesBtn.getBoundingClientRect();
+    noBtn.style.left = yesRect.right + 20 + "px";
+    noBtn.style.top = yesRect.top + "px";
+
+    let isFixed = false; // 👈 علشان أول مرة بس
+
+    noBtn.addEventListener("mouseenter", () => {
+
+        // أول مرة فقط
+        if (!isFixed) {
+            isFixed = true;
+            noBtn.style.position = "fixed";
+        }
+
+        const padding = 20;
+        const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+        const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+        noBtn.style.left = Math.random() * maxX + "px";
+        noBtn.style.top = Math.random() * maxY + "px";
+    });
+
+
+    function showOverlayNo(imageSrc) {
+        modalImageNo.src = imageSrc;
+        overlayNo.style.display = "flex";
+    }
+
+    function showOverlayYes(imageSrc) {
+        modalImageYes.src = imageSrc;
+        overlayYes.style.display = "flex";
+    }
+
+    function showOverlayTimeOut(imageSrc) {
+        modalImageTimeOut.src = imageSrc;
+        overlayTimeOut.style.display = "flex";
+    }
+
+    function closeOverlay() {
+        overlayNo.style.display = "none";
+        overlayYes.style.display = "none";
+        overlayTimeOut.style.display = "none";
+    }
+
+    function stopTimeout() {
+    clearTimeout(timeoutId);
+    }
+
+    yesBtn.addEventListener("click", () => {
+        stopTimeout();
+        showOverlayYes("c996adc91d76149aaede0ed02904953c.jpg");
+    });
+
+    noBtn.addEventListener("click", () => {
+        stopTimeout();
+        showOverlayNo("4e7dee83768d5f1b53d05e4fedc194d8.jpg");
+    });
+
+    const timeoutId = setTimeout(() => {
+    showOverlayTimeOut("a88eb4f339de1dcafdfad442123fa842.jpg");
+    }, 7000);
+
+
+    const heartsContainer = document.createElement('div');
+    heartsContainer.classList.add('hearts');
+    document.body.appendChild(heartsContainer);
+
+    function createHeart() {
+        const heart = document.createElement('span');
+        heart.textContent = "💖";
+        heart.style.left = Math.random() * 100 + "vw"; // موقع عشوائي أفقي
+        heart.style.fontSize = (10 + Math.random() * 20) + "px"; // حجم عشوائي
+        heart.style.animationDuration = (3 + Math.random() * 3) + "s"; // مدة سقوط عشوائية
+        heart.style.opacity = Math.random() * 0.8 + 0.2;
+
+        heartsContainer.appendChild(heart);
+
+        // إزالة العنصر بعد انتهاء السقوط
+        setTimeout(() => {
+            heart.remove();
+        }, parseFloat(heart.style.animationDuration) * 1000);
+    }
+
+    // توليد قلب كل 300ms
+    setInterval(createHeart, 220);
+
+</script>
+
+</body>
+</html>
